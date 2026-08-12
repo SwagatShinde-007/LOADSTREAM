@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Loads</title>
+    <style>
+        body { font-family: sans-serif; background: #f5f7fa; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: center; }
+        th { background: #3498db; color: white; }
+        button { background: #27ae60; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h2>Available Loads</h2>
+    <table>
+        <tr>
+            <th>Load ID</th><th>Source</th><th>Destination</th><th>Action</th>
+        </tr>
+        <tr>
+            <td>LD101</td><td>Nagpur</td><td>Mumbai</td>
+            <td><button onclick="bookLoad('LD101', 'Nagpur', 'Mumbai')">Book Now</button></td>
+        </tr>
+    </table>
+
+    <script>
+        async function bookLoad(loadId, src, dest) {
+            const data = {
+                bookingId: "BKG" + Math.floor(1000 + Math.random() * 9000),
+                loadId: loadId,
+                source: src,
+                destination: dest,
+                status: "Pending"
+            };
+
+            try {
+                const response = await fetch("http://localhost:8080/api/bookings/save", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert("Booking Successful!");
+                    window.location.href = "mybooking.html";
+                } else {
+                    alert("Server error. Check if backend is running.");
+                }
+            } catch (err) {
+                alert("Connection failed.");
+            }
+        }
+    </script>
+</body>
+</html>

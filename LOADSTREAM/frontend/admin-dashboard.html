@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Executive Hub | LOADSTREAM</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #064e3b; /* Deep Emerald */
+        --accent: #10b981; /* Bright Green */
+        --bg-body: #f1f5f9; /* Soft Slate */
+        --sidebar-w: 280px;
+        --white: #ffffff;
+        --dark-surface: #1e293b; /* Slate Blue */
+        --neon-glow: 0 0 15px rgba(16, 185, 129, 0.4);
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--bg-body);
+        color: var(--dark-surface);
+        margin: 0;
+      }
+
+      /* Enhanced Sidebar */
+      .sidebar {
+        height: 100vh;
+        background: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+        color: white;
+        padding: 40px 24px;
+        position: fixed;
+        width: var(--sidebar-w);
+        box-shadow: 10px 0 40px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .brand-header h4 {
+        font-weight: 800;
+        background: linear-gradient(to right, #fff, var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.5);
+        padding: 14px 18px;
+        border-radius: 14px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--accent);
+        box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.2);
+      }
+
+      /* Content Area */
+      .main-content {
+        margin-left: var(--sidebar-w);
+        padding: 50px 70px;
+        animation: reveal 0.8s ease-out;
+        transition: all 0.3s ease;
+      }
+
+      .status-chip {
+        background: var(--white);
+        padding: 10px 20px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Audit Panel Coloring */
+      .executive-panel {
+        background: var(--white);
+        border-radius: 30px;
+        padding: 40px;
+        margin-top: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .table-custom thead th {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 18px;
+        color: #64748b;
+        letter-spacing: 0.5px;
+      }
+
+      /* Dynamic Badge Colors */
+      .badge-protocol {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      /* Custom UI Buttons */
+      .btn-sync {
+        background: linear-gradient(
+          135deg,
+          var(--dark-surface) 0%,
+          #334155 100%
+        );
+        color: white;
+        border: none;
+        box-shadow: 0 10px 20px rgba(30, 41, 59, 0.2);
+        transition: 0.3s;
+      }
+
+      .btn-sync:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(30, 41, 59, 0.3);
+        color: var(--accent);
+      }
+
+      .logout-btn {
+        margin-top: auto;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        color: #f87171 !important;
+      }
+
+      .logout-btn:hover {
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 1024px) {
+        .main-content {
+          padding: 40px 30px;
+        }
+      }
+
+      @media (max-width: 991px) {
+        .sidebar {
+          width: 100%;
+          height: auto;
+          position: relative;
+          padding: 20px;
+        }
+        .main-content {
+          margin-left: 0;
+          padding: 30px 20px;
+        }
+        .nav {
+          flex-direction: row !important;
+          justify-content: start;
+          gap: 10px;
+        }
+        .nav-link {
+          margin-bottom: 0;
+          padding: 10px 15px;
+        }
+        .logout-btn {
+          margin-top: 0 !important;
+          margin-left: auto;
+        }
+        .brand-header {
+          margin-bottom: 20px !important;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .nav {
+          overflow-x: auto;
+          white-space: nowrap;
+          flex-wrap: nowrap;
+          padding-bottom: 10px;
+        }
+        .executive-panel {
+          padding: 20px;
+          border-radius: 20px;
+        }
+        header h1 {
+          font-size: 32px !important;
+        }
+        .status-chip {
+            margin-top: 15px;
+            width: fit-content;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar d-flex flex-column">
+      <div class="brand-header d-flex align-items-center gap-3 mb-5 px-2">
+        <i class="ph-fill ph-truck fs-1" style="color: var(--accent)"></i>
+        <h4 class="m-0">LOADSTREAM</h4>
+      </div>
+      <nav class="nav flex-column h-100">
+        <a class="nav-link active" href="#"
+          ><i class="ph-fill ph-grid-four"></i> Dashboard</a
+        >
+        <a class="nav-link" href="fleet.html"
+          ><i class="ph-fill ph-users-three"></i> Manage Fleet</a
+        >
+
+        <a
+          class="nav-link logout-btn"
+          href="javascript:void(0)"
+          onclick="logout()"
+          ><i class="ph-bold ph-power"></i> Log Out</a
+        >
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5">
+        <div>
+          <h1
+            class="fw-800 mb-1"
+            style="
+              font-size: 42px;
+              letter-spacing: -2px;
+              color: var(--dark-surface);
+            "
+          >
+            Executive Hub
+          </h1>
+          <p class="text-muted fw-500 mb-0">
+            System Authority:
+            <span id="admin-display-name" class="text-primary fw-700"
+              >admin</span
+            >
+          </p>
+        </div>
+        <div class="status-chip d-flex align-items-center gap-3">
+          <div
+            class="spinner-grow text-success"
+            role="status"
+            style="width: 10px; height: 10px"
+          ></div>
+          <span
+            class="fw-800 small text-uppercase"
+            style="letter-spacing: 1px; color: var(--primary)"
+            >Network Secure</span
+          >
+        </div>
+      </header>
+
+      <section class="executive-panel">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-5 gap-3">
+          <div>
+            <h5 class="fw-800 mb-1" style="color: var(--dark-surface)">
+              Audit Protocol History
+            </h5>
+            <p class="text-muted small mb-0">
+              Live feed of global logistics operations
+            </p>
+          </div>
+          <button
+            class="btn btn-sync rounded-pill px-4 py-2 fw-bold"
+            onclick="fetchLogs()"
+          >
+            <i class="ph ph-arrows-clockwise me-2"></i>Sync Records
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr class="small fw-800 border-bottom">
+                <th class="pb-3">PROTOCOL</th>
+                <th class="pb-3">EVENT DESCRIPTION</th>
+                <th class="pb-3">TIMESTAMP</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      window.onload = function () {
+        const user = localStorage.getItem("adminUser") || "admin";
+        document.getElementById("admin-display-name").innerText =
+          user.toLowerCase();
+        fetchLogs();
+      };
+
+      async function fetchLogs() {
+        const tbody = document.getElementById("audit-table-body");
+        tbody.innerHTML =
+          '<tr><td colspan="3" class="text-center py-5"><div class="spinner-border text-success opacity-25"></div></td></tr>';
+
+        try {
+          const res = await fetch("http://localhost:8080/api/admin/logs");
+          const logs = await res.json();
+          tbody.innerHTML = "";
+
+          logs
+            .reverse()
+            .slice(0, 6)
+            .forEach((log, index) => {
+              let badgeClass = "bg-primary bg-opacity-10 text-primary";
+              if (log.actionType.includes("CREATE"))
+                badgeClass = "bg-success bg-opacity-10 text-success";
+              if (log.actionType.includes("DELETE"))
+                badgeClass = "bg-danger bg-opacity-10 text-danger";
+              if (log.actionType.includes("LOGIN"))
+                badgeClass = "bg-warning bg-opacity-10 text-warning";
+
+              const row = `<tr style="animation: reveal 0.5s ease-out forwards; animation-delay: ${
+                index * 0.1
+              }s">
+                <td><span class="badge-protocol ${badgeClass}">${
+                log.actionType
+              }</span></td>
+                <td class="fw-700 text-dark" style="font-size: 14px;">${
+                  log.description
+                }</td>
+                <td class="text-muted small fw-800">${new Date(
+                  log.createdAt
+                ).toLocaleString("en-IN", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                })}</td>
+              </tr>`;
+              tbody.insertAdjacentHTML("beforeend", row);
+            });
+        } catch (err) {
+          tbody.innerHTML =
+            '<tr><td colspan="3" class="text-center py-5"><span class="badge bg-danger bg-opacity-10 text-danger p-3 fw-800">SYSTEM OFFLINE: CHECK SPRING BOOT SERVER</span></td></tr>';
+        }
+      }
+
+      function logout() {
+        if (confirm("Close secure connection?")) {
+          localStorage.clear();
+          window.location.href = "admin-login.html";
+        }
+      }
+    </script>
+  </body>
+</html>

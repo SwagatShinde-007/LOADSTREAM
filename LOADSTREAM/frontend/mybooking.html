@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoadStream | My Booking History</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-blue: #2563eb;
+        --bg-soft: #f8fafc;
+        --text-main: #1e293b;
+        --border-color: #e2e8f0;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-soft);
+        color: var(--text-main);
+        min-height: 100vh;
+      }
+      .navbar {
+        background: #ffffff;
+        border-bottom: 1px solid var(--border-color);
+        padding: 15px 0;
+      }
+      .navbar-brand {
+        font-weight: 800;
+        color: var(--primary-blue) !important;
+      }
+      .history-container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+      }
+      .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+      .btn-back {
+        background: white;
+        border: 1px solid var(--border-color);
+        color: #475569;
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+      .btn-back:hover {
+        background: #f1f5f9;
+        color: var(--primary-blue);
+        border-color: var(--primary-blue);
+      }
+      .content-box {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+      .table thead th {
+        background: #f1f5f9;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 18px 25px;
+      }
+      .table tbody td {
+        padding: 20px 25px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+      }
+      .order-id {
+        font-family: monospace;
+        font-size: 0.85rem;
+        background: #f1f5f9;
+        padding: 4px 8px;
+        border-radius: 6px;
+        color: #475569;
+        font-weight: 600;
+      }
+      .ton-badge {
+        background: #eff6ff;
+        color: #2563eb;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        border: 1px solid #dbeafe;
+      }
+      .status-pill {
+        padding: 6px 12px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #ecfdf5;
+        color: #059669;
+        text-transform: uppercase;
+      }
+      .phone-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+      .phone-link:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+      .btn-action {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: white;
+        color: #64748b;
+        transition: 0.2s;
+      }
+      .btn-action:hover {
+        border-color: var(--primary-blue);
+        color: var(--primary-blue);
+        background: #eff6ff;
+        transform: translateY(-2px);
+      }
+      .manifest-label {
+        color: #64748b;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-truck-flatbed me-2"></i>LOADSTREAM
+        </a>
+      </div>
+    </nav>
+
+    <div class="history-container">
+      <div class="header-section align-items-start">
+        <div class="d-flex align-items-center">
+          <a href="index.html" class="btn-back me-3 shadow-sm">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <div>
+            <h3 class="fw-bold mb-1">My Booking History</h3>
+            <p class="text-muted small mb-0">
+              Track your transport loads and driver contact details.
+            </p>
+          </div>
+        </div>
+        <span class="badge bg-dark rounded-pill px-3 py-2" id="orderCount">0 Orders</span>
+      </div>
+
+      <div class="content-box">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="ps-4">Ref ID</th>
+                <th>Cargo & Capacity</th>
+                <th>Driver Details</th>
+                <th>Route Detail</th>
+                <th class="text-center">Status</th>
+                <th class="text-center">Details</th>
+              </tr>
+            </thead>
+            <tbody id="dynamicOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="orderDetailModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 24px">
+          <div class="modal-body p-4">
+            <h5 class="fw-bold mb-4">Booking Manifest</h5>
+            <div class="d-flex justify-content-between mb-4 bg-light p-3 rounded-4 border border-white">
+              <div>
+                <span class="manifest-label">Reference ID</span>
+                <span class="fw-bold text-primary font-monospace" id="modalOrderID"></span>
+              </div>
+              <div class="text-end">
+                <span class="manifest-label">Date</span>
+                <span class="fw-bold" id="modalDate"></span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <span class="manifest-label">Truck & Capacity</span>
+              <div class="d-flex justify-content-between">
+                <div>
+                  <span class="fw-bold d-block" id="modalCargo"></span>
+                  <small class="text-primary fw-bold" id="modalTruckNum"></small>
+                </div>
+                <span class="ton-badge fs-6" id="modalTon"></span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-light rounded-4 mb-3 border border-white">
+              <span class="manifest-label">Assigned Driver</span>
+              <div class="fw-bold" id="modalDriverName"></div>
+              <a href="#" id="modalDriverPhone" class="phone-link small"></a>
+            </div>
+
+            <div>
+              <span class="manifest-label">Transit Route</span>
+              <div class="d-flex align-items-center justify-content-between p-3 border rounded-4 bg-white">
+                <div class="text-center flex-grow-1">
+                  <small class="text-muted d-block">Origin</small>
+                  <span class="fw-bold" id="modalSource"></span>
+                </div>
+                <div class="px-3">
+                  <i class="bi bi-arrow-right text-primary fs-4"></i>
+                </div>
+                <div class="text-center flex-grow-1">
+                  <small class="text-muted d-block">Destination</small>
+                  <span class="fw-bold" id="modalDest"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-0 p-4 pt-0">
+            <button type="button" class="btn btn-primary w-100 rounded-3 py-2 fw-bold" data-bs-dismiss="modal">
+              Close Manifest
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Helper to identify the unique storage key for the current logged-in user
+      function getStorageKey() {
+        const user = sessionStorage.getItem("activeUser");
+        return user ? `myOrders_${user}` : "myOrders_guest";
+      }
+
+      document.addEventListener("DOMContentLoaded", loadOrders);
+
+      function loadOrders() {
+        const container = document.getElementById("dynamicOrdersBody");
+        const key = getStorageKey();
+        const savedOrders = JSON.parse(localStorage.getItem(key)) || [];
+        document.getElementById("orderCount").innerText = `${savedOrders.length} Orders`;
+
+        if (savedOrders.length === 0) {
+          container.innerHTML = `<tr><td colspan="6" class="text-center p-5 text-muted">No active bookings found for this account.</td></tr>`;
+          return;
+        }
+
+        container.innerHTML = savedOrders
+          .map(
+            (order) => `
+          <tr>
+            <td class="ps-4"><span class="order-id">${order.id}</span></td>
+            <td><div class="fw-bold">${order.type}</div><div class="ton-badge mt-1">${order.tonnage} TONS</div></td>
+            <td>
+              <div class="fw-medium">${order.driverName}</div>
+              <a href="tel:${order.driverPhone}" class="phone-link small"><i class="bi bi-telephone me-1"></i>${order.driverPhone}</a>
+            </td>
+            <td>${order.source} <i class="bi bi-arrow-right text-primary mx-1"></i> ${order.destination}</td>
+            <td class="text-center"><span class="status-pill">Confirmed</span></td>
+            <td class="text-center"><button class="btn-action" onclick="openManifest('${order.id}')"><i class="bi bi-file-earmark-text"></i></button></td>
+          </tr>`
+          )
+          .join("");
+      }
+
+      function openManifest(id) {
+        const key = getStorageKey();
+        const order = (JSON.parse(localStorage.getItem(key)) || []).find(
+          (o) => o.id === id
+        );
+        if (order) {
+          document.getElementById("modalOrderID").innerText = order.id;
+          document.getElementById("modalCargo").innerText = order.type;
+          document.getElementById("modalTruckNum").innerText = "ID: " + (order.truckNum || "N/A");
+          document.getElementById("modalTon").innerText = order.tonnage + " TONS";
+          document.getElementById("modalSource").innerText = order.source;
+          document.getElementById("modalDest").innerText = order.destination;
+          document.getElementById("modalDate").innerText = order.date;
+          document.getElementById("modalDriverName").innerText = order.driverName;
+          const phone = document.getElementById("modalDriverPhone");
+          phone.innerText = order.driverPhone;
+          phone.href = "tel:" + order.driverPhone;
+          new bootstrap.Modal(document.getElementById("orderDetailModal")).show();
+        }
+      }
+    </script>
+  </body>
+</html>

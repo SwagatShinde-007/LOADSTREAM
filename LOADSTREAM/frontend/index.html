@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoadStream | Responsive Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+    <style>
+      :root {
+        --sidebar-width: 240px;
+        --primary-blue: #0d6efd;
+        --dark-bg: #1e293b;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+        color: #334155;
+      }
+
+      .sidebar {
+        width: var(--sidebar-width);
+        height: 100vh;
+        position: fixed;
+        background: var(--dark-bg);
+        color: white;
+        z-index: 1050;
+        transition: all 0.3s ease;
+        left: 0;
+        top: 0;
+      }
+      .main-content {
+        margin-left: var(--sidebar-width);
+        padding: 30px;
+        transition: all 0.3s ease;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      @media (max-width: 992px) {
+        .sidebar { left: -100%; }
+        .sidebar.show { left: 0; }
+        .main-content { margin-left: 0; padding: 15px; }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .nav-link {
+        color: #94a3b8;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin: 5px 15px;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: block;
+      }
+      .nav-link:hover, .nav-link.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .stat-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+      .stat-card:hover { transform: translateY(-3px); }
+
+      .table-box {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      }
+      .ton-badge {
+        background: #f0f7ff;
+        color: #0d6efd;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #cfe2ff;
+      }
+      .location-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        background: #f1f5f9;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #475569;
+        white-space: nowrap;
+      }
+
+      .bookbtn {
+        border-radius: 50px;
+        padding: 8px 22px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        border: none;
+        background-color: #0d6efd;
+        color: white;
+      }
+
+      .center-success-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        backdrop-filter: blur(4px);
+      }
+      .center-success-card {
+        background: white;
+        padding: 40px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        transform: scale(0.7);
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        max-width: 90%;
+      }
+      .center-success-overlay.active { display: flex; }
+      .center-success-overlay.active .center-success-card { transform: scale(1); }
+      .tick-wrapper { font-size: 70px; color: #10b981; margin-bottom: 15px; }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background: #0d6efd;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+        animation: pulse 1.5s infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.4); }
+        70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(13, 110, 253, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="d-lg-none bg-white p-3 border-bottom d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold mb-0 text-primary"><i class="bi bi-truck me-2"></i>LOADSTREAM</h5>
+      <button class="btn btn-dark" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+    </div>
+
+    <div class="center-success-overlay" id="centerSuccess">
+      <div class="center-success-card">
+        <div class="tick-wrapper"><i class="bi bi-check-circle-fill"></i></div>
+        <h3 class="fw-bold">Booking Successful!</h3>
+        <p class="text-muted mb-0" id="centerTruckName"></p>
+        <p class="small text-primary mt-2">Redirecting to history...</p>
+      </div>
+    </div>
+
+    <div class="sidebar d-flex flex-column" id="sidebar">
+      <div class="p-4 border-bottom border-secondary text-center">
+        <h5 class="fw-bold mb-0 text-white"><i class="bi bi-truck me-2"></i>LOADSTREAM</h5>
+      </div>
+      <nav class="nav flex-column mt-3">
+        <a class="nav-link active" href="index.html"><i class="bi bi-house-door-fill me-2"></i> Dashboard</a>
+        <a class="nav-link" href="findload.html"><i class="bi bi-geo-alt-fill me-2"></i> Find Loads</a>
+        <a class="nav-link" href="mybooking.html"><i class="bi bi-bag-check-fill me-2"></i> My Bookings</a>
+        <a class="nav-link" href="admin-login.html"><i class="bi bi-person-badge me-2"></i> Admin</a>
+      </nav>
+    </div>
+
+    <div class="main-content">
+      <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+        <h3 class="fw-bold mb-0">Truck Load Management System</h3>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Login</a>
+          <button class="btn btn-danger btn-sm rounded-pill px-3" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <div class="row g-4 mb-5">
+        <div class="col-sm-6 col-md-4">
+          <div class="stat-card card bg-white p-3 border-start border-primary border-4">
+            <p class="text-muted small fw-bold mb-1 text-uppercase">Total Loads</p>
+            <h3 class="fw-bold mb-0" id="totalLoads">00</h3>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4">
+          <div class="stat-card card bg-white p-3 border-start border-success border-4">
+            <p class="text-muted small fw-bold mb-1 text-uppercase">Active Trucks</p>
+            <h3 class="fw-bold mb-0">5</h3>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="stat-card card bg-white p-3 border-start border-warning border-4">
+            <p class="text-muted small fw-bold mb-1 text-uppercase">Total Bookings</p>
+            <h3 class="fw-bold mb-0" id="totalBookingsCount">00</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <div class="p-4 border-bottom bg-white d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <h5 class="fw-bold mb-0">Available Loads</h5>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle d-flex align-items-center px-3 py-2 rounded-pill" style="width: fit-content">
+            <span class="pulse-dot"></span>Active Monitoring
+          </span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="ps-4">Truck Identity</th>
+                <th>Capacity</th>
+                <th>Route (From)</th>
+                <th>Route (To)</th>
+                <th>Date</th> <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="load-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_URL = "http://localhost:8080/api/fleet";
+
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+      }
+
+      function getStorageKey() {
+          const user = sessionStorage.getItem("activeUser");
+          return user ? `myOrders_${user}` : "myOrders_guest";
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        if (confirm("Are you sure you want to logout?")) {
+          sessionStorage.removeItem("activeUser");
+          window.location.href = "login.html";
+        }
+      });
+
+      async function loadDashboardData() {
+        const tbody = document.getElementById("load-table-body");
+        const totalLoadsText = document.getElementById("totalLoads");
+        const bookingCountBadge = document.getElementById("totalBookingsCount");
+
+        const saved = JSON.parse(localStorage.getItem(getStorageKey())) || [];
+        bookingCountBadge.innerText = saved.length.toString().padStart(2, "0");
+
+        try {
+          const response = await fetch(`${API_URL}/all`);
+          const data = await response.json();
+
+          totalLoadsText.innerText = data.length.toString().padStart(2, "0");
+          tbody.innerHTML = "";
+
+          data.forEach((item) => {
+            tbody.innerHTML += `
+                <tr data-id="${item.id}">
+                    <td class="ps-4">
+                        <div class="fw-bold text-dark">${item.truck}</div>
+                        <div class="text-muted small font-monospace">ID: ${item.truckNum}</div>
+                    </td>
+                    <td>
+                        <div class="ton-badge"><i class="bi bi-truck-flatbed"></i><span>${item.tonnage || "21"} TONS</span></div>
+                    </td>
+                    <td><div class="location-pill origin-val"><i class="bi bi-geo-alt-fill text-danger me-2"></i>${item.origin}</div></td>
+                    <td><div class="location-pill dest-val"><i class="bi bi-arrow-right-circle-fill text-primary me-2"></i>${item.destination}</div></td>
+                    <td><div class="fw-medium text-dark"><i class="bi bi-calendar3 text-primary me-2"></i>${item.date || "N/A"}</div></td> 
+                    <td class="text-center">
+                        <button class="btn btn-primary bookbtn" onclick="confirmBooking(${item.id})">Book Now</button>
+                    </td>
+                </tr>`;
+          });
+        } catch (error) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center p-5 text-muted">Backend Connection Offline</td></tr>`;
+        }
+      }
+
+      async function confirmBooking(id) {
+        try {
+          const response = await fetch(`${API_URL}/${id}`);
+          if (!response.ok) throw new Error("Database Fetch Failed");
+
+          const dbData = await response.json();
+          const storageKey = getStorageKey();
+          let savedOrders = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+          const newOrder = {
+            id: "LS-" + (8000 + Math.floor(Math.random() * 999)),
+            type: dbData.truck,
+            truckNum: dbData.truckNum,
+            tonnage: dbData.tonnage,
+            driverName: dbData.name,
+            driverPhone: dbData.dNum,
+            source: dbData.origin,
+            destination: dbData.destination,
+            date: dbData.date || new Date().toLocaleDateString("en-US", {
+              month: "short", day: "numeric", year: "numeric",
+            }),
+          };
+
+          savedOrders.push(newOrder);
+          localStorage.setItem(storageKey, JSON.stringify(savedOrders));
+
+          document.getElementById("totalBookingsCount").innerText = savedOrders.length.toString().padStart(2, "0");
+          document.getElementById("centerTruckName").innerText = "Confirmed for " + dbData.truck;
+          document.getElementById("centerSuccess").classList.add("active");
+
+          setTimeout(() => {
+            document.getElementById("centerSuccess").classList.remove("active");
+            window.location.href = "mybooking.html";
+          }, 1500);
+        } catch (err) {
+          alert("Error connecting to database: " + err.message);
+        }
+      }
+
+      window.onload = loadDashboardData;
+    </script>
+  </body>
+</html>

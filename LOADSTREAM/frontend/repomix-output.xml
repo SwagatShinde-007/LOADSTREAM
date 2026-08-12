@@ -1,0 +1,842 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+img3d.jpg
+index.html
+login.html
+logo.jpg
+logout.js
+postload.html
+README.md
+script.js
+signup.html
+style.css
+truckdetail.html
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="login.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Form</title>
+
+<style>
+/* ====== Page Style ====== */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#fffffff0,#4295b1,#ffffff);
+    border: rgb(149, 149, 217);
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ====== Form Box ====== */
+.login-box{
+    background:#fffefe;
+    padding:30px;
+    width:320px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(227, 7, 7, 0.3);
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* ====== Input Fields ====== */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    font-weight:bold;
+    display:block;
+    margin-bottom:5px;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* ====== Remember Me ====== */
+.remember{
+    display:flex;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.remember input{
+    margin-right:8px;
+}
+
+/* ====== Button ====== */
+button{
+    width:100%;
+    padding:12px;
+    border:rgb(218, 50, 50);
+    border-radius:5px;
+    background:#3ebcdb;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5fa0b5;
+}
+
+/* ====== Message ====== */
+#msg{
+    margin-top:10px;
+    text-align:center;
+    font-weight:bold;
+}
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2><b>Login</b></h2>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+        </div>
+
+        <div class="remember">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember Me</label>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <div id="msg"></div>
+
+    </form>
+    <div class="footer">
+        Not a member? <a href="signup.html">Sign-up</a>
+    </div>
+</div>
+</div>
+
+<script>
+// ====== Demo User (Database Simulation) ======
+const demoUser = {
+    username: "admin",
+    password: "12345"
+};
+
+// ====== Form Submit ======
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+    const remember = document.getElementById("remember").checked;
+    const msg = document.getElementById("msg");
+
+    // ===== Validation =====
+    if(user === "" || pass === ""){
+        msg.style.color = "red";
+        msg.textContent = "Please fill all fields!";
+        return;
+    }
+
+    // ===== Authentication =====
+    if(user === demoUser.username && pass === demoUser.password){
+
+        msg.style.color = "green";
+        msg.textContent = "Login Successful ✅";
+
+        // ===== Remember Me Feature =====
+        if(remember){
+            localStorage.setItem("savedUser", user);
+        }else{
+            localStorage.removeItem("savedUser");
+        }
+
+    }else{
+        msg.style.color = "red";
+        msg.textContent = "Invalid Username or Password ❌";
+    }
+});
+
+// ===== Auto Fill if Remembered =====
+window.onload = function(){
+    const saved = localStorage.getItem("savedUser");
+    if(saved){
+        document.getElementById("username").value = saved;
+        document.getElementById("remember").checked = true;
+    }
+};
+</script>
+
+</body>
+</html>
+</file>
+
+<file path="logout.js">
+const logoutBtn = document.querySelector('.Logout');
+
+// Logout क्लिक केल्यावर काय करायचं ते define करा
+logoutBtn.addEventListener('click', () => {
+  // 1️⃣ Confirm popup दाखवा
+  const confirmLogout = confirm("Are you sure you want to logout?");
+
+  if (confirmLogout) {
+    // 2️⃣ Local storage / session clear करा (जर वापरत असाल तर)
+    sessionStorage.clear();
+    localStorage.clear();
+
+    // 3️⃣ Login page वर redirect करा
+    window.location.href = "login.html"; // तुझ्या login page चं नाव
+  }
+});
+</file>
+
+<file path="postload.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Truck Load Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+ <!-- Post Load -->
+      <div class="form-box">
+       <form> <h3>Post a Load</h3>
+
+        <input type="text" placeholder="Pickup Location">
+        <input type="text" placeholder="Drop Location">
+        <input type="number" placeholder="Weight (kg)">
+        <input type="number" placeholder="Price (₹)">
+        <input type="date">
+
+        <button onclick="postLoad()">Post Load</button>
+        </form>
+      </div>
+      </body>
+      </html>
+      <script>
+        function postLoad() {
+  alert("Load Posted Successfully!");
+}
+      </script>
+</file>
+
+<file path="README.md">
+hi....
+</file>
+
+<file path="signup.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>Signup Form</title>
+
+<style>
+/* ===== Page Style ===== */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#b2c0d8,#1e3c72,#b2c0d8);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ===== Form Container ===== */
+.container{
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* ===== Input Fields ===== */
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+/* ===== Checkbox ===== */
+.checkbox{
+    display:flex;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.checkbox input{
+    width:auto;
+    margin-right:8px;
+}
+
+/* ===== Button ===== */
+button{
+    width:100%;
+    padding:12px;
+    background:#2a5298;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1e3c72;
+}
+
+/* ===== Error Message ===== */
+.error{
+    color:red;
+    font-size:13px;
+    margin-bottom:10px;
+}
+.success{
+    color:green;
+    text-align:center;
+    margin-top:10px;
+}
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2><b>Sign-up</b></h2>
+
+<form id="signupForm">
+
+<label>Username</label>
+<input type="text" placeholder="Enter username" id="username" required>
+
+<label>Email</label>
+<input type="email" placeholder="Enter email" id="email" required>
+
+<label>Password</label>
+<input type="password" placeholder="Enter password" id="password" required>
+
+<label>Confirm Password</label>
+<input type="password" placeholder="Confirm password" id="confirm_password" required>
+
+<label>Role</label>
+<select id="role" required>
+    <option value="">Select role</option>
+    <option>SHIPPER</option>
+    <option>CARRIER</option>
+    <option>DRIVER</option>
+</select>
+
+<div class="checkbox">
+    <input type="checkbox" id="terms">
+    <label>I accept the terms & conditions</label>
+</div>
+
+<div id="error" class="error"></div>
+
+<button type="submit">Create Account</button>
+
+<div id="success" class="success"></div>
+
+</form>
+
+
+<script>
+// ===== Form Validation =====
+document.getElementById("signupForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirm_password").value;
+    let role = document.getElementById("role").value;
+    let terms = document.getElementById("terms").checked;
+
+    let error = document.getElementById("error");
+    let success = document.getElementById("success");
+
+    error.textContent = "";
+    success.textContent = "";
+
+    // Username validation
+    if(username.length < 3){
+        error.textContent = "Username must be at least 3 characters.";
+        return;
+    }
+
+    // Password match validation
+    if(password !== confirmPassword){
+        error.textContent = "Passwords do not match.";
+        return;
+    }
+
+    // Password strength
+    if(password.length < 6){
+        error.textContent = "Password must be at least 6 characters.";
+        return;
+    }
+
+    // Role selection
+    if(role === ""){
+        error.textContent = "Please select a role.";
+        return;
+    }
+
+    // Terms checkbox
+    if(!terms){
+        error.textContent = "You must accept terms & conditions.";
+        return;
+    }
+
+    // Success message
+    success.textContent = "Account created successfully!";
+
+});
+</script>
+
+</body>
+</html>
+</file>
+
+<file path="truckdetail.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Truck Load Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="form-box">
+        <h3>Add Truck Details</h3>
+
+        <input type="text" placeholder="Truck Number">
+
+        <select>
+          <option>Capacity (tons)</option>
+          <option>10 Ton</option>
+          <option>20 Ton</option>
+          <option>30 Ton</option>
+          <option>40 Ton</option>
+          <option>50 Ton</option>
+        </select>
+
+        <select>
+          <option>Truck Type</option>
+          <option>Half Body</option>
+          <option>Full Body</option>
+          <option>Container Body</option>
+          
+        </select>
+
+        <button onclick="addTruck()">Add Truck</button>
+      </div>
+      </body>
+      </html>
+      <script>
+        
+    function addTruck() {
+  alert("Truck Added Successfully!");
+}
+      </script>
+</file>
+
+<file path="script.js">
+document.querySelectorAll(".book").forEach(btn => {
+  btn.onclick = () => alert("Truck Booked!");
+});
+</file>
+
+<file path="style.css">
+* {
+  margin: 0;
+  padding: 0;
+  font-family: Arial;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 220px;
+  background: #1e1f26;
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+}
+a{
+  color: #f4f6f9;
+}
+.sidebar h2 {
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #2b2c33;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.sidebar li.active,
+.sidebar li:hover {
+  background: #4CAF50;
+}
+
+/* Main */
+
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  background: #3c8dbc;
+  color: white;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+/* Stats */
+
+.stats {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.card {
+  flex: 1;
+  color: white;
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.blue { background: #3498db; }
+.green { background: #2ecc71; }
+.orange { background: #f39c12; }
+
+.card p {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Forms */
+
+.forms {
+  display: flex;
+  gap: 20px;
+}
+
+.form-box {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.form-box h3 {
+  margin-bottom: 15px;
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  background: #2ecc71;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background: #27ae60;
+}
+
+/* Table */
+
+.table-box {
+  margin-top: 25px;
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.book {
+  background: #2ecc71;
+  border: none;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.book:hover {
+  background: #27ae60;
+}
+/* Sidebar Logo Styling */
+.logo-box {
+  text-align: center;
+ 
+  padding: 0%;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 60px;
+ 
+  padding: 1%;
+}
+button {
+  background: #2ecc71;
+  border: none;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #27ae60;
+}
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Truck Load Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+   
+    
+     <div class="logo-box">
+    <img src="logo.jpg" alt="Logo" class="sidebar-logo">
+  </div>
+   
+    <ul>
+      <li class="active">Dashboard</li>
+      <li><a href="postload.html">Post Loads</a> </li>
+      <li>My Bookings</li>
+      <li><a href="truckdetail.html">Add Trucks</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <div class="topbar">
+      <h2>Online Truck Load Management System</h2>
+      <div class="btn">
+      <button class="Login"><a href="login.html">Login</a></button>
+      <button class="Logout" >Logout</button>
+      </div>
+      
+      
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="card blue">
+        <h3>Total Loads</h3>
+        <p>5</p>
+      </div>
+
+      <div class="card green">
+        <h3>Active Trucks</h3>
+        <p>12</p>
+      </div>
+
+      <div class="card orange">
+        <h3>Total Bookings</h3>
+        <p>18</p>
+      </div>
+    </div>
+
+   
+
+    <!-- Table -->
+    <div class="table-box">
+      <h3>Available Loads</h3>
+
+      <table>
+        <tr>
+          <th>Load</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Weight</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+
+        <tr>
+          <td>Electronics</td>
+          <td>Pune</td>
+          <td>Delhi</td>
+          <td>800 kM</td>
+          <td>₹10,000</td>
+          <td><button class="book">Book</button></td>
+        </tr>
+
+        <tr>
+          <td>Furniture</td>
+          <td>Chennai</td>
+          <td>Kolkata</td>
+          <td>1200 kM</td>
+          <td>₹15,000</td>
+          <td><button class="book">Book</button></td>
+        </tr>
+
+      </table>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="logout.js"></script>
+</body>
+</html>
+</file>
+
+</files>
